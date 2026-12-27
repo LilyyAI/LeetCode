@@ -1,0 +1,33 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+    ListNode *insertionSortList(ListNode *head)
+    {
+
+        ListNode *dummy = new ListNode(0);
+        ListNode *curr = head;
+
+        while (curr != nullptr)
+        {
+
+            ListNode *nextNode = curr->next;
+
+            ListNode *prev = dummy;
+
+            while (prev->next != nullptr &&
+                   prev->next->val < curr->val)
+            {
+                prev = prev->next;
+            }
+
+            curr->next = prev->next;
+            prev->next = curr;
+
+            curr = nextNode;
+        }
+
+        ListNode *result = dummy->next;
+        delete dummy;
+
+        return result;
+    }
